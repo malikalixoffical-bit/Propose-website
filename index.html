@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For You ❤️</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background-color: #ffe6f0;
+            margin-top: 100px;
+        }
+
+        h1 {
+            color: #ff4d88;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            margin: 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        #yesBtn {
+            background-color: #ff4d88;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #999;
+            color: white;
+            width: 120px;
+            height: 50px;
+            transition: 0.3s;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Do you like me baby? 💖</h1>
+
+    <button id="yesBtn" onclick="sayYes()">Yes</button>
+    <button id="noBtn" onclick="shrinkNo()">No</button>
+
+    <script>
+        let noWidth = 120;
+        let noHeight = 50;
+
+        function sayYes() {
+            document.body.innerHTML = "<h1 style='color:#ff4d88; margin-top:100px;'>Yayyy I knew it 😍💘</h1>";
+        }
+
+        function shrinkNo() {
+            noWidth -= 20;
+            noHeight -= 10;
+
+            if (noWidth <= 40) {
+                document.getElementById("noBtn").innerText = "😢";
+                document.getElementById("noBtn").disabled = true;
+                return;
+            }
+
+            document.getElementById("noBtn").style.width = noWidth + "px";
+            document.getElementById("noBtn").style.height = noHeight + "px";
+        }
+    </script>
+
+</body>
+</html>
